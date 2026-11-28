@@ -47,8 +47,6 @@ jobs:
           ./gradlew jre_lwjgl3glfw:build --no-daemon
 
       - name: Build Release ${{ matrix.arch }}
-        env:
-          MOVTERY_KEYSTORE_PASSWORD: ${{ secrets.MOVTERY_KEYSTORE_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew ZalithLauncher:assemblerelease -Darch=${{ matrix.arch }}
